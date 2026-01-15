@@ -1,0 +1,24 @@
+name = "subscription-manager"
+main = "index.js"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[env.production]
+name = "subscription-manager"
+
+[env.staging]
+name = "subscription-manager-staging"
+
+# KV 命名空间配置
+[[kv_namespaces]]
+binding = "SUBSCRIPTIONS_KV"
+preview_id = "9b79f6976d5e4b18888c81f6dba8c3db"
+id = "456bbc657b8548608745aa290e6ccf89"
+
+# 定时任务配置 - 每天早上8点检查
+[triggers]
+crons = ["0 8 * * *"]
+
+# 环境变量（可选，也可以在 Cloudflare Dashboard 中设置）
+[vars]
+ENVIRONMENT = "production"
